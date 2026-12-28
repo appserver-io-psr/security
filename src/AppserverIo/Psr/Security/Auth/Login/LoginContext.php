@@ -20,7 +20,7 @@
 
 namespace AppserverIo\Psr\Security\Auth\Login;
 
-use AppserverIo\Lang\String;
+use AppserverIo\Lang\Strng;
 use AppserverIo\Collections\HashMap;
 use AppserverIo\Collections\ArrayList;
 use AppserverIo\Lang\Reflection\ReflectionClass;
@@ -175,9 +175,9 @@ class LoginContext implements LoginContextInterface
             /** @var \AppserverIo\Psr\Security\Auth\Login\LoginModuleConfigurationInterface $loginModule */
             foreach ($authConfiguration->getLoginModules() as $loginModule) {
                 // load the login modules class name and initialization parameters
-                $type = new String($loginModule->getType());
+                $type = new Strng($loginModule->getType());
                 $params = new HashMap($loginModule->getParamsAsArray());
-                $controlFlag = new String($loginModule->getFlag());
+                $controlFlag = new Strng($loginModule->getFlag());
                 // add the module information to the stack
                 $this->addModuleInfo(new ModuleInfo($type, $params, $controlFlag));
             }
@@ -187,11 +187,11 @@ class LoginContext implements LoginContextInterface
     /**
      * Create's a new instance of the login module with the passed class name.
      *
-     * @param \AppserverIo\Lang\String $className The login module class name
+     * @param \AppserverIo\Lang\Strng $className The login module class name
      *
      * @return \AppserverIo\Psr\Security\Auth\Spi\LoginModuleInterface The login module instance
      */
-    protected function createLoginModuleInstance(String $className)
+    protected function createLoginModuleInstance(Strng $className)
     {
         $reflectionClass = new ReflectionClass($className->stringValue());
         return $reflectionClass->newInstance();
@@ -237,15 +237,15 @@ class LoginContext implements LoginContextInterface
                     // commit the login attempt
                     $loginModules[$index]->commit();
                     // if the login module has the SUFFICIENT flag, we stop processing
-                    if ($moduleInfo->hasControlFlag(new String(LoginModuleConfigurationInterface::SUFFICIENT))) {
+                    if ($moduleInfo->hasControlFlag(new Strng(LoginModuleConfigurationInterface::SUFFICIENT))) {
                         break;
                     }
 
                 } else {
                     // we need to be aware of the login module's control flag
-                    if ($moduleInfo->hasControlFlag(new String(LoginModuleConfigurationInterface::REQUISITE))) {
+                    if ($moduleInfo->hasControlFlag(new Strng(LoginModuleConfigurationInterface::REQUISITE))) {
                         throw new LoginException(sprintf('REQUISITE module %s failed', get_class($loginModules[$index])));
-                    } elseif ($moduleInfo->hasControlFlag(new String(LoginModuleConfigurationInterface::REQUIRED))) {
+                    } elseif ($moduleInfo->hasControlFlag(new Strng(LoginModuleConfigurationInterface::REQUIRED))) {
                         $failure = true;
                     } else {
                         // do nothing, because we're OPTIONAL or SUFFICIENT
@@ -293,7 +293,7 @@ class LoginContext implements LoginContextInterface
                 // query whether or not the login attempt failed
                 $loginModule->logout();
 
-            } catch (\Exception $e) {
+            } catch (\Throwable $e) {
                 throw new LoginException($e->__toString());
             }
         }

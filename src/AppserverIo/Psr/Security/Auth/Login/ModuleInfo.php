@@ -20,7 +20,7 @@
 
 namespace AppserverIo\Psr\Security\Auth\Login;
 
-use AppserverIo\Lang\String;
+use AppserverIo\Lang\Strng;
 use AppserverIo\Collections\HashMap;
 
 /**
@@ -38,7 +38,7 @@ class ModuleInfo
     /**
      * The login module's class name.
      *
-     * @var \AppserverIo\Lang\String
+     * @var \AppserverIo\Lang\Strng
      */
     protected $type;
 
@@ -52,18 +52,18 @@ class ModuleInfo
     /**
      * The login module's control flag, one of Required, Requisite, Sufficient or Optional.
      *
-     * @var \AppserverIo\Lang\String
+     * @var \AppserverIo\Lang\Strng
      */
     protected $controlFlag;
 
     /**
      * Initializes the instance with the login module name and initialization params.
      *
-     * @param \AppserverIo\Lang\String         $type        The login module class name
+     * @param \AppserverIo\Lang\Strng         $type        The login module class name
      * @param \AppserverIo\Collections\HashMap $params      The parameters for the initialize() method
-     * @param \AppserverIo\Lang\String         $controlFlag The login module's control flag
+     * @param \AppserverIo\Lang\Strng         $controlFlag The login module's control flag
      */
-    public function __construct(String $type, HashMap $params, String $controlFlag)
+    public function __construct(Strng $type, HashMap $params, Strng $controlFlag)
     {
         $this->type = $type;
         $this->params = $params;
@@ -73,7 +73,7 @@ class ModuleInfo
     /**
      * Return's the login modules class name.
      *
-     * @return \AppserverIo\Lang\String The class name
+     * @return \AppserverIo\Lang\Strng The class name
      */
     public function getType()
     {
@@ -93,7 +93,7 @@ class ModuleInfo
     /**
      * Return's the login module's control flag.
      *
-     * @return \AppserverIo\Lang\String The control flag
+     * @return \AppserverIo\Lang\Strng The control flag
      */
     public function getControlFlag()
     {
@@ -103,11 +103,11 @@ class ModuleInfo
     /**
      * Queries whether or not the login module has the passed control flag or not.
      *
-     * @param \AppserverIo\Lang\String $controlFlag TRUE if the login module has the control flag, else FALSE
+     * @param \AppserverIo\Lang\Strng $controlFlag TRUE if the login module has the control flag, else FALSE
      *
      * @return boolean TRUE if the passed control flag matches, else FALSE
      */
-    public function hasControlFlag(String $controlFlag)
+    public function hasControlFlag(Strng $controlFlag)
     {
         return $this->controlFlag->equals($controlFlag);
     }

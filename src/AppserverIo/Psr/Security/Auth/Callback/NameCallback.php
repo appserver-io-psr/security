@@ -20,7 +20,7 @@
 
 namespace AppserverIo\Psr\Security\Auth\Callback;
 
-use AppserverIo\Lang\String;
+use AppserverIo\Lang\Strng;
 
 /**
  * An abstract login module implementation.
@@ -44,14 +44,14 @@ class NameCallback implements CallbackInterface
     /**
      * The login name.
      *
-     * @var \AppserverIo\Lang\String
+     * @var \AppserverIo\Lang\Strng
      */
     protected $name;
 
     /**
      * The default login name to use.
      *
-     * @var \AppserverIo\Lang\String
+     * @var \AppserverIo\Lang\Strng
      */
     protected $defaultName;
 
@@ -60,17 +60,17 @@ class NameCallback implements CallbackInterface
      */
     public function __construct()
     {
-        $this->setDefaultName(new String(NameCallback::DEFAULT_NAME));
+        $this->setDefaultName(new Strng(NameCallback::DEFAULT_NAME));
     }
 
     /**
      * Set's the default login name.
      *
-     * @param \AppserverIo\Lang\String $defaultName The default name
+     * @param \AppserverIo\Lang\Strng $defaultName The default name
      *
      * @return void
      */
-    public function setDefaultName(String $defaultName)
+    public function setDefaultName(Strng $defaultName)
     {
         $this->defaultName = $defaultName;
     }
@@ -78,7 +78,7 @@ class NameCallback implements CallbackInterface
     /**
      * Return's the default name.
      *
-     * @return \AppserverIo\Lang\String The default name
+     * @return \AppserverIo\Lang\Strng The default name
      */
     public function getDefaultName()
     {
@@ -88,11 +88,11 @@ class NameCallback implements CallbackInterface
     /**
      * Set's the login name.
      *
-     * @param \AppserverIo\Lang\String $name The login name to set
+     * @param \AppserverIo\Lang\Strng $name The login name to set
      *
      * @return void
      */
-    public function setName(String $name)
+    public function setName(Strng $name)
     {
         $this->name = $name;
     }
@@ -100,7 +100,7 @@ class NameCallback implements CallbackInterface
     /**
      * Return's the login name.
      *
-     * @return \AppserverIo\Lang\String The login name
+     * @return \AppserverIo\Lang\Strng The login name
      */
     public function getName()
     {

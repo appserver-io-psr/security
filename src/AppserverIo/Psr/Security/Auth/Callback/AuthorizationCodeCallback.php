@@ -20,7 +20,7 @@
 
 namespace AppserverIo\Psr\Security\Auth\Callback;
 
-use AppserverIo\Lang\String;
+use AppserverIo\Lang\Strng;
 
 /**
  * A callback implementation for the authorization code.
@@ -37,18 +37,18 @@ class AuthorizationCodeCallback implements CallbackInterface
     /**
      * The authorization code.
      *
-     * @var \AppserverIo\Lang\String
+     * @var \AppserverIo\Lang\Strng
      */
     protected $authorizationCode;
 
     /**
      * Set's the passed authorization code.
      *
-     * @param \AppserverIo\Lang\String $authorizationCode The authorization code to set
+     * @param \AppserverIo\Lang\Strng $authorizationCode The authorization code to set
      *
      * @return void
      */
-    public function setAuthorizationCode(String $authorizationCode)
+    public function setAuthorizationCode(Strng $authorizationCode)
     {
         $this->authorizationCode = $authorizationCode;
     }
@@ -56,7 +56,7 @@ class AuthorizationCodeCallback implements CallbackInterface
     /**
      * Return's the authorization code.
      *
-     * @return \AppserverIo\Lang\String The authorization code
+     * @return \AppserverIo\Lang\Strng The authorization code
      */
     public function getAuthorizationCode()
     {

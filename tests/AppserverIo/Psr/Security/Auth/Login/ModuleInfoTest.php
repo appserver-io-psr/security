@@ -20,7 +20,7 @@
 
 namespace AppserverIo\Psr\Security\Auth\Login;
 
-use AppserverIo\Lang\String;
+use AppserverIo\Lang\Strng;
 use AppserverIo\Collections\HashMap;
 
 /**
@@ -32,7 +32,7 @@ use AppserverIo\Collections\HashMap;
  * @link      https://github.com/appserver-io-psr/application
  * @link      http://www.appserver.io
  */
-class ModuleInfoTest extends \PHPUnit_Framework_TestCase
+class ModuleInfoTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
@@ -47,13 +47,13 @@ class ModuleInfoTest extends \PHPUnit_Framework_TestCase
      *
      * @return void
      */
-    protected function setUp()
+    protected function setUp(): void
     {
 
         // initialize the parameters for the module information
-        $type = new String('\LoginModules\MyLoginModule');
+        $type = new Strng('\LoginModules\MyLoginModule');
         $params = new HashMap(array('passwordStacking' => 'useFirstPass'));
-        $controlFlag = new String(LoginModuleConfigurationInterface::REQUIRED);
+        $controlFlag = new Strng(LoginModuleConfigurationInterface::REQUIRED);
 
         // initialize a new test instance
         $this->moduleInfo = new ModuleInfo($type, $params, $controlFlag);
@@ -66,9 +66,9 @@ class ModuleInfoTest extends \PHPUnit_Framework_TestCase
      */
     public function testConstructor()
     {
-        $this->assertEquals($this->moduleInfo->getType(), new String('\LoginModules\MyLoginModule'));
+        $this->assertEquals($this->moduleInfo->getType(), new Strng('\LoginModules\MyLoginModule'));
         $this->assertEquals($this->moduleInfo->getParams(), new HashMap(array('passwordStacking' => 'useFirstPass')));
-        $this->assertEquals($this->moduleInfo->getControlFlag(), new String(LoginModuleConfigurationInterface::REQUIRED));
+        $this->assertEquals($this->moduleInfo->getControlFlag(), new Strng(LoginModuleConfigurationInterface::REQUIRED));
     }
 
     /**
@@ -78,6 +78,6 @@ class ModuleInfoTest extends \PHPUnit_Framework_TestCase
      */
     public function testHasControlFlag()
     {
-        $this->assertTrue($this->moduleInfo->hasControlFlag(new String(LoginModuleConfigurationInterface::REQUIRED)));
+        $this->assertTrue($this->moduleInfo->hasControlFlag(new Strng(LoginModuleConfigurationInterface::REQUIRED)));
     }
 }

@@ -20,7 +20,7 @@
 
 namespace AppserverIo\Psr\Security\Auth\Login\Mock;
 
-use AppserverIo\Lang\String;
+use AppserverIo\Lang\Strng;
 use AppserverIo\Psr\Security\Auth\Login\LoginContext;
 
 /**
@@ -58,11 +58,11 @@ class MockLoginContext extends LoginContext
     /**
      * Create's a new instance of the login module with the passed class name.
      *
-     * @param \AppserverIo\Lang\String $className The login module class name
+     * @param \AppserverIo\Lang\Strng $className The login module class name
      *
      * @return \AppserverIo\Psr\Security\Auth\Spi\LoginModuleInterface The login module instance
      */
-    public function createLoginModuleInstance(String $className)
+    public function createLoginModuleInstance(Strng $className)
     {
         return parent::createLoginModuleInstance($className);
     }
