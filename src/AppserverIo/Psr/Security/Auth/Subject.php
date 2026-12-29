@@ -110,9 +110,9 @@ class Subject implements \Serializable
      * @param boolean                                      $readOnly           Whether this subject is read-only or not
      */
     public function __construct(
-        CollectionInterface $principals = null,
-        CollectionInterface $publicCredentials = null,
-        CollectionInterface $privateCredentials = null,
+        ?CollectionInterface $principals = null,
+        ?CollectionInterface $publicCredentials = null,
+        ?CollectionInterface $privateCredentials = null,
         $readOnly = false
     ) {
 
@@ -241,5 +241,27 @@ class Subject implements \Serializable
         // initialize the credentials (that are NOT serialized)
         $this->publicCredentials = new ArrayList();
         $this->privateCredentials = new ArrayList();
+    }
+
+    /**
+     * Used by serialize() since PHP 7.4 instead of the methods of \Serializable.
+     *
+     * @return array The data to be serialized
+     */
+    public function __serialize(): array
+    {
+        return array($this->serialize());
+    }
+
+    /**
+     * Used by unserialize() since PHP 7.4 instead of the methods of \Serializable.
+     *
+     * @param array $data The data returned by __serialize()
+     *
+     * @return void
+     */
+    public function __unserialize(array $data): void
+    {
+        $this->unserialize($data[0]);
     }
 }

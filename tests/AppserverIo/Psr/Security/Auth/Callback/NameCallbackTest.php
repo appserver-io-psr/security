@@ -20,7 +20,7 @@
 
 namespace AppserverIo\Psr\Security\Auth\Callback;
 
-use AppserverIo\Lang\String;
+use AppserverIo\Lang\Strng;
 
 /**
  * Test for the name callback implementation.
@@ -31,7 +31,7 @@ use AppserverIo\Lang\String;
  * @link      https://github.com/appserver-io-psr/application
  * @link      http://www.appserver.io
  */
-class NameCallbackTest extends \PHPUnit_Framework_TestCase
+class NameCallbackTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
@@ -46,7 +46,7 @@ class NameCallbackTest extends \PHPUnit_Framework_TestCase
      *
      * @return void
      */
-    protected function setUp()
+    protected function setUp(): void
     {
         $this->nameCallback = new NameCallback();
     }
@@ -58,7 +58,7 @@ class NameCallbackTest extends \PHPUnit_Framework_TestCase
      */
     public function testConstructor()
     {
-        $this->assertEquals(new String(NameCallback::DEFAULT_NAME), $this->nameCallback->getDefaultName());
+        $this->assertEquals(new Strng(NameCallback::DEFAULT_NAME), $this->nameCallback->getDefaultName());
         $this->assertNull($this->nameCallback->getName());
     }
 
@@ -69,7 +69,7 @@ class NameCallbackTest extends \PHPUnit_Framework_TestCase
      */
     public function testSetGetName()
     {
-        $this->nameCallback->setName($name = new String(__CLASS__));
+        $this->nameCallback->setName($name = new Strng(__CLASS__));
         $this->assertSame($name, $this->nameCallback->getName());
     }
 
@@ -80,7 +80,7 @@ class NameCallbackTest extends \PHPUnit_Framework_TestCase
      */
     public function testSetGetDefaultName()
     {
-        $this->nameCallback->setDefaultName($defaultName = new String(__CLASS__));
+        $this->nameCallback->setDefaultName($defaultName = new Strng(__CLASS__));
         $this->assertSame($defaultName, $this->nameCallback->getDefaultName());
     }
 }

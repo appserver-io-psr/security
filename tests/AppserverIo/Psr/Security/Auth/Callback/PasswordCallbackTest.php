@@ -20,7 +20,7 @@
 
 namespace AppserverIo\Psr\Security\Auth\Callback;
 
-use AppserverIo\Lang\String;
+use AppserverIo\Lang\Strng;
 
 /**
  * Test for the password callback implementation.
@@ -31,7 +31,7 @@ use AppserverIo\Lang\String;
  * @link      https://github.com/appserver-io-psr/application
  * @link      http://www.appserver.io
  */
-class PasswordCallbackTest extends \PHPUnit_Framework_TestCase
+class PasswordCallbackTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
@@ -46,7 +46,7 @@ class PasswordCallbackTest extends \PHPUnit_Framework_TestCase
      *
      * @return void
      */
-    protected function setUp()
+    protected function setUp(): void
     {
         $this->passwordCallback = new PasswordCallback();
     }
@@ -68,7 +68,7 @@ class PasswordCallbackTest extends \PHPUnit_Framework_TestCase
      */
     public function testSetGetPassword()
     {
-        $this->passwordCallback->setPassword($password = new String(__CLASS__));
+        $this->passwordCallback->setPassword($password = new Strng(__CLASS__));
         $this->assertSame($password, $this->passwordCallback->getPassword());
     }
 }

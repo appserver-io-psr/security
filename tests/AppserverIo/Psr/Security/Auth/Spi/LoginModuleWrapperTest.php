@@ -29,7 +29,7 @@ namespace AppserverIo\Psr\Security\Auth\Spi;
  * @link      https://github.com/appserver-io-psr/application
  * @link      http://www.appserver.io
  */
-class LoginModuleWrapperTest extends \PHPUnit_Framework_TestCase
+class LoginModuleWrapperTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
@@ -44,7 +44,7 @@ class LoginModuleWrapperTest extends \PHPUnit_Framework_TestCase
      *
      * @return void
      */
-    protected function setUp()
+    protected function setUp(): void
     {
         $this->wrapper = new LoginModuleWrapper();
     }
@@ -59,7 +59,7 @@ class LoginModuleWrapperTest extends \PHPUnit_Framework_TestCase
 
         // prepare the wrapped login module
         $mockLoginModule = $this->getMockBuilder('AppserverIo\Psr\Security\Auth\Spi\LoginModuleInterface')
-            ->setMethods(get_class_methods('AppserverIo\Psr\Security\Auth\Spi\LoginModuleInterface'))
+            ->onlyMethods(get_class_methods('AppserverIo\Psr\Security\Auth\Spi\LoginModuleInterface'))
             ->getMock();
         $mockLoginModule->expects($this->once())
             ->method('abort')
@@ -82,7 +82,7 @@ class LoginModuleWrapperTest extends \PHPUnit_Framework_TestCase
 
         // prepare the wrapped login module
         $mockLoginModule = $this->getMockBuilder('AppserverIo\Psr\Security\Auth\Spi\LoginModuleInterface')
-            ->setMethods(get_class_methods('AppserverIo\Psr\Security\Auth\Spi\LoginModuleInterface'))
+            ->onlyMethods(get_class_methods('AppserverIo\Psr\Security\Auth\Spi\LoginModuleInterface'))
             ->getMock();
         $mockLoginModule->expects($this->once())
             ->method('login')
@@ -105,7 +105,7 @@ class LoginModuleWrapperTest extends \PHPUnit_Framework_TestCase
 
         // prepare the wrapped login module
         $mockLoginModule = $this->getMockBuilder('AppserverIo\Psr\Security\Auth\Spi\LoginModuleInterface')
-            ->setMethods(get_class_methods('AppserverIo\Psr\Security\Auth\Spi\LoginModuleInterface'))
+            ->onlyMethods(get_class_methods('AppserverIo\Psr\Security\Auth\Spi\LoginModuleInterface'))
             ->getMock();
         $mockLoginModule->expects($this->once())
             ->method('logout')
@@ -128,7 +128,7 @@ class LoginModuleWrapperTest extends \PHPUnit_Framework_TestCase
 
         // prepare the wrapped login module
         $mockLoginModule = $this->getMockBuilder('AppserverIo\Psr\Security\Auth\Spi\LoginModuleInterface')
-            ->setMethods(get_class_methods('AppserverIo\Psr\Security\Auth\Spi\LoginModuleInterface'))
+            ->onlyMethods(get_class_methods('AppserverIo\Psr\Security\Auth\Spi\LoginModuleInterface'))
             ->getMock();
         $mockLoginModule->expects($this->once())
             ->method('commit')
@@ -150,14 +150,14 @@ class LoginModuleWrapperTest extends \PHPUnit_Framework_TestCase
     {
 
         // prepare the mocks for the login context
-        $subjectMock = $this->getMock('AppserverIo\Psr\Security\Auth\Subject');
-        $callbackHandlerMock = $this->getMock('AppserverIo\Psr\Security\Auth\Callback\CallbackHandlerInterface');
-        $sharedStateMock = $this->getMock('AppserverIo\Collections\HashMap');
-        $paramsMock = $this->getMock('AppserverIo\Collections\HashMap');
+        $subjectMock = $this->getMockBuilder('AppserverIo\Psr\Security\Auth\Subject')->getMock();
+        $callbackHandlerMock = $this->getMockBuilder('AppserverIo\Psr\Security\Auth\Callback\CallbackHandlerInterface')->getMock();
+        $sharedStateMock = $this->getMockBuilder('AppserverIo\Collections\HashMap')->getMock();
+        $paramsMock = $this->getMockBuilder('AppserverIo\Collections\HashMap')->getMock();
 
         // prepare the wrapped login module
         $mockLoginModule = $this->getMockBuilder('AppserverIo\Psr\Security\Auth\Spi\LoginModuleInterface')
-            ->setMethods(get_class_methods('AppserverIo\Psr\Security\Auth\Spi\LoginModuleInterface'))
+            ->onlyMethods(get_class_methods('AppserverIo\Psr\Security\Auth\Spi\LoginModuleInterface'))
             ->getMock();
         $mockLoginModule->expects($this->once())
             ->method('initialize')

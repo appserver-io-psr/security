@@ -21,7 +21,7 @@
 namespace AppserverIo\Psr\Security\Auth\Login;
 
 use AppserverIo\Psr\Security\Auth\Subject;
-use AppserverIo\Lang\String;
+use AppserverIo\Lang\Strng;
 use AppserverIo\Collections\HashMap;
 use AppserverIo\Psr\Security\Auth\Login\Mock\MockLoginContext;
 
@@ -34,7 +34,7 @@ use AppserverIo\Psr\Security\Auth\Login\Mock\MockLoginContext;
  * @link      https://github.com/appserver-io-psr/application
  * @link      http://www.appserver.io
  */
-class LoginContextTest extends \PHPUnit_Framework_TestCase
+class LoginContextTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
@@ -47,7 +47,7 @@ class LoginContextTest extends \PHPUnit_Framework_TestCase
 
         // prepare the login module configuration mock
         $loginModuleConfigurationMock = $this->getMockBuilder('AppserverIo\Psr\Security\Auth\Login\LoginModuleConfigurationInterface')
-            ->setMethods(get_class_methods('AppserverIo\Psr\Security\Auth\Login\LoginModuleConfigurationInterface'))
+            ->onlyMethods(get_class_methods('AppserverIo\Psr\Security\Auth\Login\LoginModuleConfigurationInterface'))
             ->getMock();
         $loginModuleConfigurationMock
             ->expects($this->once())
@@ -64,7 +64,7 @@ class LoginContextTest extends \PHPUnit_Framework_TestCase
 
         // prepare the auth configuration mock
         $authConfigurationMock = $this->getMockBuilder('AppserverIo\Psr\Security\Auth\Login\AuthConfigurationInterface')
-            ->setMethods(get_class_methods('AppserverIo\Psr\Security\Auth\Login\AuthConfigurationInterface'))
+            ->onlyMethods(get_class_methods('AppserverIo\Psr\Security\Auth\Login\AuthConfigurationInterface'))
             ->getMock();
         $authConfigurationMock
             ->expects($this->once())
@@ -72,10 +72,10 @@ class LoginContextTest extends \PHPUnit_Framework_TestCase
             ->willReturn(array($loginModuleConfigurationMock));
 
         // prepare the mocks for the login context
-        $subjectMock = $this->getMock('AppserverIo\Psr\Security\Auth\Subject');
-        $callbackHandlerMock = $this->getMock('AppserverIo\Psr\Security\Auth\Callback\CallbackHandlerInterface');
+        $subjectMock = $this->getMockBuilder('AppserverIo\Psr\Security\Auth\Subject')->getMock();
+        $callbackHandlerMock = $this->getMockBuilder('AppserverIo\Psr\Security\Auth\Callback\CallbackHandlerInterface')->getMock();
         $configurationMock = $this->getMockBuilder('AppserverIo\Psr\Security\Auth\Login\SecurityDomainConfigurationInterface')
-            ->setMethods(get_class_methods('AppserverIo\Psr\Security\Auth\Login\SecurityDomainConfigurationInterface'))
+            ->onlyMethods(get_class_methods('AppserverIo\Psr\Security\Auth\Login\SecurityDomainConfigurationInterface'))
             ->getMock();
         $configurationMock
             ->expects($this->once())
@@ -98,9 +98,9 @@ class LoginContextTest extends \PHPUnit_Framework_TestCase
     {
 
         // prepare the mocks for the login context
-        $subjectMock = $this->getMock('AppserverIo\Psr\Security\Auth\Subject');
-        $callbackHandlerMock = $this->getMock('AppserverIo\Psr\Security\Auth\Callback\CallbackHandlerInterface');
-        $configurationMock = $this->getMock('AppserverIo\Psr\Security\Auth\Login\SecurityDomainConfigurationInterface');
+        $subjectMock = $this->getMockBuilder('AppserverIo\Psr\Security\Auth\Subject')->getMock();
+        $callbackHandlerMock = $this->getMockBuilder('AppserverIo\Psr\Security\Auth\Callback\CallbackHandlerInterface')->getMock();
+        $configurationMock = $this->getMockBuilder('AppserverIo\Psr\Security\Auth\Login\SecurityDomainConfigurationInterface')->getMock();
 
         // initialize a new test instance
         $loginContext = new LoginContext($subjectMock, $callbackHandlerMock, $configurationMock);
@@ -118,53 +118,53 @@ class LoginContextTest extends \PHPUnit_Framework_TestCase
     {
 
         // prepare the mocks for the login context
-        $subjectMock = $this->getMock('AppserverIo\Psr\Security\Auth\Subject');
-        $callbackHandlerMock = $this->getMock('AppserverIo\Psr\Security\Auth\Callback\CallbackHandlerInterface');
+        $subjectMock = $this->getMockBuilder('AppserverIo\Psr\Security\Auth\Subject')->getMock();
+        $callbackHandlerMock = $this->getMockBuilder('AppserverIo\Psr\Security\Auth\Callback\CallbackHandlerInterface')->getMock();
 
         // prepare the first module info mock
         $moduleInfoOneMock = $this->getMockBuilder('AppserverIo\Psr\Security\Auth\Login\ModuleInfo')
-            ->setMethods(get_class_methods('AppserverIo\Psr\Security\Auth\Login\ModuleInfo'))
+            ->onlyMethods(get_class_methods('AppserverIo\Psr\Security\Auth\Login\ModuleInfo'))
             ->disableOriginalConstructor()
             ->getMock();
         $moduleInfoOneMock
             ->expects($this->once())
             ->method('getType')
-            ->willReturn(new String('LoginModules\LoginModuleOne'));
+            ->willReturn(new Strng('LoginModules\LoginModuleOne'));
         $moduleInfoOneMock
             ->expects($this->once())
             ->method('getParams')
-            ->willReturn($paramsMock = $this->getMock('AppserverIo\Collections\HashMap'));
+            ->willReturn($paramsMock = $this->getMockBuilder('AppserverIo\Collections\HashMap')->getMock());
         $moduleInfoOneMock
             ->expects($this->once())
             ->method('hasControlFlag')
-            ->withConsecutive(new String(LoginModuleConfigurationInterface::REQUISITE), new String(LoginModuleConfigurationInterface::REQUIRED))
-            ->willReturnOnConsecutiveCalls(false, true);
+            ->with(new Strng(LoginModuleConfigurationInterface::SUFFICIENT))
+            ->willReturn(false);
 
         // prepare the module info mock
         $moduleInfoTwoMock = $this->getMockBuilder('AppserverIo\Psr\Security\Auth\Login\ModuleInfo')
-            ->setMethods(get_class_methods('AppserverIo\Psr\Security\Auth\Login\ModuleInfo'))
+            ->onlyMethods(get_class_methods('AppserverIo\Psr\Security\Auth\Login\ModuleInfo'))
             ->disableOriginalConstructor()
             ->getMock();
         $moduleInfoTwoMock
             ->expects($this->once())
             ->method('getType')
-            ->willReturn(new String('LoginModules\LoginModuleTwo'));
+            ->willReturn(new Strng('LoginModules\LoginModuleTwo'));
         $moduleInfoTwoMock
             ->expects($this->once())
             ->method('getParams')
-            ->willReturn($paramsMock = $this->getMock('AppserverIo\Collections\HashMap'));
+            ->willReturn($paramsMock = $this->getMockBuilder('AppserverIo\Collections\HashMap')->getMock());
         $moduleInfoTwoMock
             ->expects($this->once())
             ->method('hasControlFlag')
-            ->withConsecutive(new String(LoginModuleConfigurationInterface::REQUISITE), new String(LoginModuleConfigurationInterface::REQUIRED))
-            ->willReturnOnConsecutiveCalls(false, true);
+            ->with(new Strng(LoginModuleConfigurationInterface::SUFFICIENT))
+            ->willReturn(false);
 
         // prepare the mock for the shared state
-        $sharedStateMock = $this->getMock('AppserverIo\Collections\HashMap');
+        $sharedStateMock = $this->getMockBuilder('AppserverIo\Collections\HashMap')->getMock();
 
         // prepare the login module mock
         $loginModuleOneMock = $this->getMockBuilder('AppserverIo\Psr\Security\Auth\Spi\LoginModuleInterface')
-            ->setMethods(get_class_methods('AppserverIo\Psr\Security\Auth\Spi\LoginModuleInterface'))
+            ->onlyMethods(get_class_methods('AppserverIo\Psr\Security\Auth\Spi\LoginModuleInterface'))
             ->getMock();
         $loginModuleOneMock
             ->expects($this->once())
@@ -177,7 +177,7 @@ class LoginContextTest extends \PHPUnit_Framework_TestCase
 
         // prepare the login module mock
         $loginModuleTwoMock = $this->getMockBuilder('AppserverIo\Psr\Security\Auth\Spi\LoginModuleInterface')
-            ->setMethods(get_class_methods('AppserverIo\Psr\Security\Auth\Spi\LoginModuleInterface'))
+            ->onlyMethods(get_class_methods('AppserverIo\Psr\Security\Auth\Spi\LoginModuleInterface'))
             ->getMock();
         $loginModuleTwoMock
             ->expects($this->once())
@@ -190,7 +190,7 @@ class LoginContextTest extends \PHPUnit_Framework_TestCase
 
         // prepare the login context mock
         $loginContextMock = $this->getMockBuilder('AppserverIo\Psr\Security\Auth\Login\LoginContext')
-            ->setMethods(array('getModuleStack', 'createLoginModuleInstance', 'getSharedState', 'getCallbackHandler', 'getSubject'))
+            ->onlyMethods(array('getModuleStack', 'createLoginModuleInstance', 'getSharedState', 'getCallbackHandler', 'getSubject'))
             ->disableOriginalConstructor()
             ->getMock();
         $loginContextMock
@@ -209,11 +209,18 @@ class LoginContextTest extends \PHPUnit_Framework_TestCase
             ->expects($this->exactly(2))
             ->method('getSubject')
             ->willReturn($subjectMock);
+        $loginModules = array(
+            array(new Strng('LoginModules\LoginModuleOne'), $loginModuleOneMock),
+            array(new Strng('LoginModules\LoginModuleTwo'), $loginModuleTwoMock)
+        );
         $loginContextMock
             ->expects($this->exactly(2))
             ->method('createLoginModuleInstance')
-            ->withConsecutive(new String('LoginModules\LoginModuleOne'), new String('LoginModules\LoginModuleTwo'))
-            ->willReturnOnConsecutiveCalls($loginModuleOneMock, $loginModuleTwoMock);
+            ->willReturnCallback(function ($argument) use (&$loginModules) {
+                list ($expected, $result) = array_shift($loginModules);
+                $this->assertEquals($expected, $argument);
+                return $result;
+            });
 
         // test the login() method
         $this->assertNull($loginContextMock->login());
@@ -223,40 +230,46 @@ class LoginContextTest extends \PHPUnit_Framework_TestCase
      * Test the login() method fails with one configured login module.
      *
      * @return void
-     * @expectedException AppserverIo\Psr\Security\Auth\Login\LoginException
      */
     public function testLoginExceptionWithOneRequiredLoginModule()
     {
-
+        $this->expectException(\AppserverIo\Psr\Security\Auth\Login\LoginException::class);
         // prepare the mocks for the login context
-        $subjectMock = $this->getMock('AppserverIo\Psr\Security\Auth\Subject');
-        $callbackHandlerMock = $this->getMock('AppserverIo\Psr\Security\Auth\Callback\CallbackHandlerInterface');
+        $subjectMock = $this->getMockBuilder('AppserverIo\Psr\Security\Auth\Subject')->getMock();
+        $callbackHandlerMock = $this->getMockBuilder('AppserverIo\Psr\Security\Auth\Callback\CallbackHandlerInterface')->getMock();
 
         // prepare the module info mock
         $moduleInfoMock = $this->getMockBuilder('AppserverIo\Psr\Security\Auth\Login\ModuleInfo')
-            ->setMethods(get_class_methods('AppserverIo\Psr\Security\Auth\Login\ModuleInfo'))
+            ->onlyMethods(get_class_methods('AppserverIo\Psr\Security\Auth\Login\ModuleInfo'))
             ->disableOriginalConstructor()
             ->getMock();
         $moduleInfoMock
             ->expects($this->once())
             ->method('getType')
-            ->willReturn(new String('\stdClass'));
+            ->willReturn(new Strng('\stdClass'));
         $moduleInfoMock
             ->expects($this->once())
             ->method('getParams')
-            ->willReturn($paramsMock = $this->getMock('AppserverIo\Collections\HashMap'));
+            ->willReturn($paramsMock = $this->getMockBuilder('AppserverIo\Collections\HashMap')->getMock());
+        $controlFlags = array(
+            array(new Strng(LoginModuleConfigurationInterface::REQUISITE), false),
+            array(new Strng(LoginModuleConfigurationInterface::REQUIRED), true)
+        );
         $moduleInfoMock
             ->expects($this->exactly(2))
             ->method('hasControlFlag')
-            ->withConsecutive(new String(LoginModuleConfigurationInterface::REQUISITE), new String(LoginModuleConfigurationInterface::REQUIRED))
-            ->willReturnOnConsecutiveCalls(false, true);
+            ->willReturnCallback(function ($argument) use (&$controlFlags) {
+                list ($expected, $result) = array_shift($controlFlags);
+                $this->assertEquals($expected, $argument);
+                return $result;
+            });
 
         // prepare the mock for the shared state
-        $sharedStateMock = $this->getMock('AppserverIo\Collections\HashMap');
+        $sharedStateMock = $this->getMockBuilder('AppserverIo\Collections\HashMap')->getMock();
 
         // prepare the login module mock
         $loginModuleMock = $this->getMockBuilder('AppserverIo\Psr\Security\Auth\Spi\LoginModuleInterface')
-            ->setMethods(get_class_methods('AppserverIo\Psr\Security\Auth\Spi\LoginModuleInterface'))
+            ->onlyMethods(get_class_methods('AppserverIo\Psr\Security\Auth\Spi\LoginModuleInterface'))
             ->getMock();
         $loginModuleMock
             ->expects($this->once())
@@ -273,7 +286,7 @@ class LoginContextTest extends \PHPUnit_Framework_TestCase
 
         // prepare the login context mock
         $loginContextMock = $this->getMockBuilder('AppserverIo\Psr\Security\Auth\Login\LoginContext')
-            ->setMethods(array('getModuleStack', 'createLoginModuleInstance', 'getSharedState', 'getCallbackHandler', 'getSubject'))
+            ->onlyMethods(array('getModuleStack', 'createLoginModuleInstance', 'getSharedState', 'getCallbackHandler', 'getSubject'))
             ->disableOriginalConstructor()
             ->getMock();
         $loginContextMock
@@ -310,31 +323,31 @@ class LoginContextTest extends \PHPUnit_Framework_TestCase
     {
 
         // prepare the mocks for the login context
-        $subjectMock = $this->getMock('AppserverIo\Psr\Security\Auth\Subject');
-        $callbackHandlerMock = $this->getMock('AppserverIo\Psr\Security\Auth\Callback\CallbackHandlerInterface');
+        $subjectMock = $this->getMockBuilder('AppserverIo\Psr\Security\Auth\Subject')->getMock();
+        $callbackHandlerMock = $this->getMockBuilder('AppserverIo\Psr\Security\Auth\Callback\CallbackHandlerInterface')->getMock();
 
         // prepare the first module info mock
         $moduleInfoOneMock = $this->getMockBuilder('AppserverIo\Psr\Security\Auth\Login\ModuleInfo')
-            ->setMethods(get_class_methods('AppserverIo\Psr\Security\Auth\Login\ModuleInfo'))
+            ->onlyMethods(get_class_methods('AppserverIo\Psr\Security\Auth\Login\ModuleInfo'))
             ->disableOriginalConstructor()
             ->getMock();
         $moduleInfoOneMock
             ->expects($this->once())
             ->method('getType')
-            ->willReturn(new String('LoginModules\LoginModuleOne'));
+            ->willReturn(new Strng('LoginModules\LoginModuleOne'));
         $moduleInfoOneMock
             ->expects($this->once())
             ->method('getParams')
-            ->willReturn($paramsMock = $this->getMock('AppserverIo\Collections\HashMap'));
+            ->willReturn($paramsMock = $this->getMockBuilder('AppserverIo\Collections\HashMap')->getMock());
         $moduleInfoOneMock
             ->expects($this->once())
             ->method('hasControlFlag')
-            ->with(new String(LoginModuleConfigurationInterface::SUFFICIENT))
+            ->with(new Strng(LoginModuleConfigurationInterface::SUFFICIENT))
             ->willReturn(true);
 
         // prepare the module info mock
         $moduleInfoTwoMock = $this->getMockBuilder('AppserverIo\Psr\Security\Auth\Login\ModuleInfo')
-            ->setMethods(get_class_methods('AppserverIo\Psr\Security\Auth\Login\ModuleInfo'))
+            ->onlyMethods(get_class_methods('AppserverIo\Psr\Security\Auth\Login\ModuleInfo'))
             ->disableOriginalConstructor()
             ->getMock();
         $moduleInfoTwoMock
@@ -348,11 +361,11 @@ class LoginContextTest extends \PHPUnit_Framework_TestCase
             ->method('hasControlFlag');
 
         // prepare the mock for the shared state
-        $sharedStateMock = $this->getMock('AppserverIo\Collections\HashMap');
+        $sharedStateMock = $this->getMockBuilder('AppserverIo\Collections\HashMap')->getMock();
 
         // prepare the login module mock
         $loginModuleOneMock = $this->getMockBuilder('AppserverIo\Psr\Security\Auth\Spi\LoginModuleInterface')
-            ->setMethods(get_class_methods('AppserverIo\Psr\Security\Auth\Spi\LoginModuleInterface'))
+            ->onlyMethods(get_class_methods('AppserverIo\Psr\Security\Auth\Spi\LoginModuleInterface'))
             ->getMock();
         $loginModuleOneMock
             ->expects($this->once())
@@ -364,7 +377,7 @@ class LoginContextTest extends \PHPUnit_Framework_TestCase
 
         // prepare the login module mock
         $loginModuleTwoMock = $this->getMockBuilder('AppserverIo\Psr\Security\Auth\Spi\LoginModuleInterface')
-            ->setMethods(get_class_methods('AppserverIo\Psr\Security\Auth\Spi\LoginModuleInterface'))
+            ->onlyMethods(get_class_methods('AppserverIo\Psr\Security\Auth\Spi\LoginModuleInterface'))
             ->getMock();
         $loginModuleTwoMock
             ->expects($this->never())
@@ -375,7 +388,7 @@ class LoginContextTest extends \PHPUnit_Framework_TestCase
 
         // prepare the login context mock
         $loginContextMock = $this->getMockBuilder('AppserverIo\Psr\Security\Auth\Login\LoginContext')
-            ->setMethods(array('getModuleStack', 'createLoginModuleInstance', 'getSharedState', 'getCallbackHandler', 'getSubject'))
+            ->onlyMethods(array('getModuleStack', 'createLoginModuleInstance', 'getSharedState', 'getCallbackHandler', 'getSubject'))
             ->disableOriginalConstructor()
             ->getMock();
         $loginContextMock
@@ -397,7 +410,7 @@ class LoginContextTest extends \PHPUnit_Framework_TestCase
         $loginContextMock
             ->expects($this->once())
             ->method('createLoginModuleInstance')
-            ->with(new String('LoginModules\LoginModuleOne'))
+            ->with(new Strng('LoginModules\LoginModuleOne'))
             ->willReturn($loginModuleOneMock);
 
         // test the login() method
@@ -408,37 +421,36 @@ class LoginContextTest extends \PHPUnit_Framework_TestCase
      * Test the login() method failed configured with two, one of it flagged as REQUISITE, login modules.
      *
      * @return void
-     * @expectedException AppserverIo\Psr\Security\Auth\Login\LoginException
      */
     public function testLoginExceptionWithTwoAndOneRequisiteLoginModules()
     {
-
+        $this->expectException(\AppserverIo\Psr\Security\Auth\Login\LoginException::class);
         // prepare the mocks for the login context
-        $subjectMock = $this->getMock('AppserverIo\Psr\Security\Auth\Subject');
-        $callbackHandlerMock = $this->getMock('AppserverIo\Psr\Security\Auth\Callback\CallbackHandlerInterface');
+        $subjectMock = $this->getMockBuilder('AppserverIo\Psr\Security\Auth\Subject')->getMock();
+        $callbackHandlerMock = $this->getMockBuilder('AppserverIo\Psr\Security\Auth\Callback\CallbackHandlerInterface')->getMock();
 
         // prepare the first module info mock
         $moduleInfoOneMock = $this->getMockBuilder('AppserverIo\Psr\Security\Auth\Login\ModuleInfo')
-            ->setMethods(get_class_methods('AppserverIo\Psr\Security\Auth\Login\ModuleInfo'))
+            ->onlyMethods(get_class_methods('AppserverIo\Psr\Security\Auth\Login\ModuleInfo'))
             ->disableOriginalConstructor()
             ->getMock();
         $moduleInfoOneMock
             ->expects($this->once())
             ->method('getType')
-            ->willReturn(new String('LoginModules\LoginModuleOne'));
+            ->willReturn(new Strng('LoginModules\LoginModuleOne'));
         $moduleInfoOneMock
             ->expects($this->once())
             ->method('getParams')
-            ->willReturn($paramsMock = $this->getMock('AppserverIo\Collections\HashMap'));
+            ->willReturn($paramsMock = $this->getMockBuilder('AppserverIo\Collections\HashMap')->getMock());
         $moduleInfoOneMock
             ->expects($this->once())
             ->method('hasControlFlag')
-            ->with(new String(LoginModuleConfigurationInterface::REQUISITE))
+            ->with(new Strng(LoginModuleConfigurationInterface::REQUISITE))
             ->willReturn(true);
 
         // prepare the module info mock
         $moduleInfoTwoMock = $this->getMockBuilder('AppserverIo\Psr\Security\Auth\Login\ModuleInfo')
-            ->setMethods(get_class_methods('AppserverIo\Psr\Security\Auth\Login\ModuleInfo'))
+            ->onlyMethods(get_class_methods('AppserverIo\Psr\Security\Auth\Login\ModuleInfo'))
             ->disableOriginalConstructor()
             ->getMock();
         $moduleInfoTwoMock
@@ -452,11 +464,11 @@ class LoginContextTest extends \PHPUnit_Framework_TestCase
             ->method('hasControlFlag');
 
         // prepare the mock for the shared state
-        $sharedStateMock = $this->getMock('AppserverIo\Collections\HashMap');
+        $sharedStateMock = $this->getMockBuilder('AppserverIo\Collections\HashMap')->getMock();
 
         // prepare the login module mock
         $loginModuleOneMock = $this->getMockBuilder('AppserverIo\Psr\Security\Auth\Spi\LoginModuleInterface')
-            ->setMethods(get_class_methods('AppserverIo\Psr\Security\Auth\Spi\LoginModuleInterface'))
+            ->onlyMethods(get_class_methods('AppserverIo\Psr\Security\Auth\Spi\LoginModuleInterface'))
             ->getMock();
         $loginModuleOneMock
             ->expects($this->once())
@@ -468,7 +480,7 @@ class LoginContextTest extends \PHPUnit_Framework_TestCase
 
         // prepare the login module mock
         $loginModuleTwoMock = $this->getMockBuilder('AppserverIo\Psr\Security\Auth\Spi\LoginModuleInterface')
-            ->setMethods(get_class_methods('AppserverIo\Psr\Security\Auth\Spi\LoginModuleInterface'))
+            ->onlyMethods(get_class_methods('AppserverIo\Psr\Security\Auth\Spi\LoginModuleInterface'))
             ->getMock();
         $loginModuleTwoMock
             ->expects($this->never())
@@ -479,7 +491,7 @@ class LoginContextTest extends \PHPUnit_Framework_TestCase
 
         // prepare the login context mock
         $loginContextMock = $this->getMockBuilder('AppserverIo\Psr\Security\Auth\Login\LoginContext')
-            ->setMethods(array('getModuleStack', 'createLoginModuleInstance', 'getSharedState', 'getCallbackHandler', 'getSubject'))
+            ->onlyMethods(array('getModuleStack', 'createLoginModuleInstance', 'getSharedState', 'getCallbackHandler', 'getSubject'))
             ->disableOriginalConstructor()
             ->getMock();
         $loginContextMock
@@ -501,7 +513,7 @@ class LoginContextTest extends \PHPUnit_Framework_TestCase
         $loginContextMock
             ->expects($this->once())
             ->method('createLoginModuleInstance')
-            ->with(new String('LoginModules\LoginModuleOne'))
+            ->with(new Strng('LoginModules\LoginModuleOne'))
             ->willReturn($loginModuleOneMock);
 
         // test the login() method
@@ -517,29 +529,29 @@ class LoginContextTest extends \PHPUnit_Framework_TestCase
     {
 
         // prepare the mocks for the login context
-        $subjectMock = $this->getMock('AppserverIo\Psr\Security\Auth\Subject');
-        $callbackHandlerMock = $this->getMock('AppserverIo\Psr\Security\Auth\Callback\CallbackHandlerInterface');
+        $subjectMock = $this->getMockBuilder('AppserverIo\Psr\Security\Auth\Subject')->getMock();
+        $callbackHandlerMock = $this->getMockBuilder('AppserverIo\Psr\Security\Auth\Callback\CallbackHandlerInterface')->getMock();
 
         // prepare the module info mock
         $moduleInfoMock = $this->getMockBuilder('AppserverIo\Psr\Security\Auth\Login\ModuleInfo')
-            ->setMethods(get_class_methods('AppserverIo\Psr\Security\Auth\Login\ModuleInfo'))
+            ->onlyMethods(get_class_methods('AppserverIo\Psr\Security\Auth\Login\ModuleInfo'))
             ->disableOriginalConstructor()
             ->getMock();
         $moduleInfoMock
             ->expects($this->once())
             ->method('getType')
-            ->willReturn(new String('\stdClass'));
+            ->willReturn(new Strng('\stdClass'));
         $moduleInfoMock
             ->expects($this->once())
             ->method('getParams')
-            ->willReturn($paramsMock = $this->getMock('AppserverIo\Collections\HashMap'));
+            ->willReturn($paramsMock = $this->getMockBuilder('AppserverIo\Collections\HashMap')->getMock());
 
         // prepare the mock for the shared state
-        $sharedStateMock = $this->getMock('AppserverIo\Collections\HashMap');
+        $sharedStateMock = $this->getMockBuilder('AppserverIo\Collections\HashMap')->getMock();
 
         // prepare the login module mock
         $loginModuleMock = $this->getMockBuilder('AppserverIo\Psr\Security\Auth\Spi\LoginModuleInterface')
-            ->setMethods(get_class_methods('AppserverIo\Psr\Security\Auth\Spi\LoginModuleInterface'))
+            ->onlyMethods(get_class_methods('AppserverIo\Psr\Security\Auth\Spi\LoginModuleInterface'))
             ->getMock();
         $loginModuleMock
             ->expects($this->once())
@@ -552,7 +564,7 @@ class LoginContextTest extends \PHPUnit_Framework_TestCase
 
         // prepare the login context mock
         $loginContextMock = $this->getMockBuilder('AppserverIo\Psr\Security\Auth\Login\LoginContext')
-            ->setMethods(array('getModuleStack', 'createLoginModuleInstance', 'getSharedState', 'getCallbackHandler', 'getSubject'))
+            ->onlyMethods(array('getModuleStack', 'createLoginModuleInstance', 'getSharedState', 'getCallbackHandler', 'getSubject'))
             ->disableOriginalConstructor()
             ->getMock();
         $loginContextMock
@@ -584,35 +596,34 @@ class LoginContextTest extends \PHPUnit_Framework_TestCase
      * Test that logout fails with one configured login module.
      *
      * @return void
-     * @expectedException AppserverIo\Psr\Security\Auth\Login\LoginException
      */
     public function testLogoutFailureWithOneRequiredLoginModule()
     {
-
+        $this->expectException(\AppserverIo\Psr\Security\Auth\Login\LoginException::class);
         // prepare the mocks for the login context
-        $subjectMock = $this->getMock('AppserverIo\Psr\Security\Auth\Subject');
-        $callbackHandlerMock = $this->getMock('AppserverIo\Psr\Security\Auth\Callback\CallbackHandlerInterface');
+        $subjectMock = $this->getMockBuilder('AppserverIo\Psr\Security\Auth\Subject')->getMock();
+        $callbackHandlerMock = $this->getMockBuilder('AppserverIo\Psr\Security\Auth\Callback\CallbackHandlerInterface')->getMock();
 
         // prepare the module info mock
         $moduleInfoMock = $this->getMockBuilder('AppserverIo\Psr\Security\Auth\Login\ModuleInfo')
-            ->setMethods(get_class_methods('AppserverIo\Psr\Security\Auth\Login\ModuleInfo'))
+            ->onlyMethods(get_class_methods('AppserverIo\Psr\Security\Auth\Login\ModuleInfo'))
             ->disableOriginalConstructor()
             ->getMock();
         $moduleInfoMock
             ->expects($this->once())
             ->method('getType')
-            ->willReturn(new String('\stdClass'));
+            ->willReturn(new Strng('\stdClass'));
         $moduleInfoMock
             ->expects($this->once())
             ->method('getParams')
-            ->willReturn($paramsMock = $this->getMock('AppserverIo\Collections\HashMap'));
+            ->willReturn($paramsMock = $this->getMockBuilder('AppserverIo\Collections\HashMap')->getMock());
 
         // prepare the mock for the shared state
-        $sharedStateMock = $this->getMock('AppserverIo\Collections\HashMap');
+        $sharedStateMock = $this->getMockBuilder('AppserverIo\Collections\HashMap')->getMock();
 
         // prepare the login module mock
         $loginModuleMock = $this->getMockBuilder('AppserverIo\Psr\Security\Auth\Spi\LoginModuleInterface')
-            ->setMethods(get_class_methods('AppserverIo\Psr\Security\Auth\Spi\LoginModuleInterface'))
+            ->onlyMethods(get_class_methods('AppserverIo\Psr\Security\Auth\Spi\LoginModuleInterface'))
             ->getMock();
         $loginModuleMock
             ->expects($this->once())
@@ -625,7 +636,7 @@ class LoginContextTest extends \PHPUnit_Framework_TestCase
 
         // prepare the login context mock
         $loginContextMock = $this->getMockBuilder('AppserverIo\Psr\Security\Auth\Login\LoginContext')
-            ->setMethods(array('getModuleStack', 'createLoginModuleInstance', 'getSharedState', 'getCallbackHandler', 'getSubject'))
+            ->onlyMethods(array('getModuleStack', 'createLoginModuleInstance', 'getSharedState', 'getCallbackHandler', 'getSubject'))
             ->disableOriginalConstructor()
             ->getMock();
         $loginContextMock
@@ -662,9 +673,9 @@ class LoginContextTest extends \PHPUnit_Framework_TestCase
     {
 
         // prepare the mocks for the login context
-        $subjectMock = $this->getMock('AppserverIo\Psr\Security\Auth\Subject');
-        $callbackHandlerMock = $this->getMock('AppserverIo\Psr\Security\Auth\Callback\CallbackHandlerInterface');
-        $configurationMock = $this->getMock('AppserverIo\Psr\Security\Auth\Login\SecurityDomainConfigurationInterface');
+        $subjectMock = $this->getMockBuilder('AppserverIo\Psr\Security\Auth\Subject')->getMock();
+        $callbackHandlerMock = $this->getMockBuilder('AppserverIo\Psr\Security\Auth\Callback\CallbackHandlerInterface')->getMock();
+        $configurationMock = $this->getMockBuilder('AppserverIo\Psr\Security\Auth\Login\SecurityDomainConfigurationInterface')->getMock();
 
         // initialize a new test instance
         $loginContext = new MockLoginContext($subjectMock, $callbackHandlerMock, $configurationMock);
@@ -672,7 +683,7 @@ class LoginContextTest extends \PHPUnit_Framework_TestCase
         // test the createLoginModuleInstance() method
         $this->assertInstanceOf(
             'AppserverIo\Psr\Security\Auth\Spi\LoginModuleInterface',
-            $loginContext->createLoginModuleInstance(new String('AppserverIo\Psr\Security\Auth\Spi\LoginModuleWrapper'))
+            $loginContext->createLoginModuleInstance(new Strng('AppserverIo\Psr\Security\Auth\Spi\LoginModuleWrapper'))
         );
     }
 
@@ -685,9 +696,9 @@ class LoginContextTest extends \PHPUnit_Framework_TestCase
     {
 
         // prepare the mocks for the login context
-        $subjectMock = $this->getMock('AppserverIo\Psr\Security\Auth\Subject');
-        $callbackHandlerMock = $this->getMock('AppserverIo\Psr\Security\Auth\Callback\CallbackHandlerInterface');
-        $configurationMock = $this->getMock('AppserverIo\Psr\Security\Auth\Login\SecurityDomainConfigurationInterface');
+        $subjectMock = $this->getMockBuilder('AppserverIo\Psr\Security\Auth\Subject')->getMock();
+        $callbackHandlerMock = $this->getMockBuilder('AppserverIo\Psr\Security\Auth\Callback\CallbackHandlerInterface')->getMock();
+        $configurationMock = $this->getMockBuilder('AppserverIo\Psr\Security\Auth\Login\SecurityDomainConfigurationInterface')->getMock();
 
         // initialize a new test instance
         $loginContext = new MockLoginContext($subjectMock, $callbackHandlerMock, $configurationMock);
@@ -705,9 +716,9 @@ class LoginContextTest extends \PHPUnit_Framework_TestCase
     {
 
         // prepare the mocks for the login context
-        $subjectMock = $this->getMock('AppserverIo\Psr\Security\Auth\Subject');
-        $callbackHandlerMock = $this->getMock('AppserverIo\Psr\Security\Auth\Callback\CallbackHandlerInterface');
-        $configurationMock = $this->getMock('AppserverIo\Psr\Security\Auth\Login\SecurityDomainConfigurationInterface');
+        $subjectMock = $this->getMockBuilder('AppserverIo\Psr\Security\Auth\Subject')->getMock();
+        $callbackHandlerMock = $this->getMockBuilder('AppserverIo\Psr\Security\Auth\Callback\CallbackHandlerInterface')->getMock();
+        $configurationMock = $this->getMockBuilder('AppserverIo\Psr\Security\Auth\Login\SecurityDomainConfigurationInterface')->getMock();
 
         // initialize a new test instance
         $loginContext = new MockLoginContext($subjectMock, $callbackHandlerMock, $configurationMock);

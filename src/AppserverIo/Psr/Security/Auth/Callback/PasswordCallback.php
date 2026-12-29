@@ -20,7 +20,7 @@
 
 namespace AppserverIo\Psr\Security\Auth\Callback;
 
-use AppserverIo\Lang\String;
+use AppserverIo\Lang\Strng;
 
 /**
  * A password callback implementation.
@@ -37,18 +37,18 @@ class PasswordCallback implements CallbackInterface
     /**
      * The user's password.
      *
-     * @var \AppserverIo\Lang\String
+     * @var \AppserverIo\Lang\Strng
      */
     protected $password;
 
     /**
      * Set's the passed password.
      *
-     * @param \AppserverIo\Lang\String $password The password to set
+     * @param \AppserverIo\Lang\Strng $password The password to set
      *
      * @return void
      */
-    public function setPassword(String $password)
+    public function setPassword(Strng $password)
     {
         $this->password = $password;
     }
@@ -56,7 +56,7 @@ class PasswordCallback implements CallbackInterface
     /**
      * Return's the user's password.
      *
-     * @return \AppserverIo\Lang\String The user's password
+     * @return \AppserverIo\Lang\Strng The user's password
      */
     public function getPassword()
     {

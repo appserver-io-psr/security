@@ -51,7 +51,7 @@ interface PrincipalInterface
     /**
      * Return's the principals name as String.
      *
-     * @return \AppserverIo\Lang\String The principal's name
+     * @return \AppserverIo\Lang\Strng The principal's name
      */
     public function getName();
 }

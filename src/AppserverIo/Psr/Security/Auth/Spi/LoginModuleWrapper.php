@@ -37,6 +37,13 @@ class LoginModuleWrapper implements LoginModuleInterface
 {
 
     /**
+     * The login module.
+     *
+     * @var mixed
+     */
+    protected $loginModule;
+
+    /**
      * Inejcts the login module that has to be wrapped.
      *
      * @param \AppserverIo\Psr\Security\Auth\Spi\LoginModuleInterface $loginModule The login module to wrap

@@ -21,7 +21,7 @@
 namespace AppserverIo\Psr\Security\Auth;
 
 use AppserverIo\Collections\ArrayList;
-use AppserverIo\Lang\String;
+use AppserverIo\Lang\Strng;
 
 /**
  * Test for the name callback implementation.
@@ -32,7 +32,7 @@ use AppserverIo\Lang\String;
  * @link      https://github.com/appserver-io-psr/application
  * @link      http://www.appserver.io
  */
-class SubjectTest extends \PHPUnit_Framework_TestCase
+class SubjectTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
@@ -47,7 +47,7 @@ class SubjectTest extends \PHPUnit_Framework_TestCase
      *
      * @return void
      */
-    protected function setUp()
+    protected function setUp(): void
     {
         $this->subject = new Subject();
     }
@@ -108,13 +108,13 @@ class SubjectTest extends \PHPUnit_Framework_TestCase
     {
 
         // create a mock principal
-        $mockPrincipal = $this->getMock('AppserverIo\Psr\Security\PrincipalInterface');
+        $mockPrincipal = $this->getMockBuilder('AppserverIo\Psr\Security\PrincipalInterface')->getMock();
 
         // initialize the subject with the passed principals
         $subject = new Subject(
             new ArrayList(array($mockPrincipal)),
-            new ArrayList(array(new String('publicKey'))),
-            new ArrayList(array(new String('privateKey'))),
+            new ArrayList(array(new Strng('publicKey'))),
+            new ArrayList(array(new Strng('privateKey'))),
             true
         );
 
